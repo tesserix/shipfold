@@ -4,7 +4,9 @@ The intended console is **https://shipfold.tesserix.app**. DNS and origin routin
 
 ## Current implementation
 
-This repository contains the **Notes starter**, the first workload Shipfold should deploy. The console, AWS provisioner and automated migration runner below are planned. The starter embeds its UI in a Go binary, listens on port 8080 and requires an HTTPS reverse proxy. Use a project-scoped OpenBao-injected DATABASE_URL with verified TLS and a restricted runtime role. A migration principal applies migrations/001_notes.sql before serving. Grant the runtime only schema usage, SELECT and INSERT on notes, and usage on its identity sequence if needed.
+**Console preview** — The separate cmd/console binary serves the project form and GET and POST /api/projects. Build with APP=console as a Docker build argument. Give it its own control database and apply migrations/001_console.sql there. The latest 20 drafts are scoped to a browser cookie. A UUID request key deduplicates retries. Keep this behind private access until workspace authentication and authorization are available. Saving a project never contacts AWS.
+
+This repository contains the **Notes starter**, the first workload Shipfold should deploy. The private console saves drafts. AWS provisioning and the automated migration runner are planned. The starter embeds its UI in a Go binary, listens on port 8080 and requires an HTTPS reverse proxy. Use a project-scoped OpenBao-injected DATABASE_URL with verified TLS and a restricted runtime role. A migration principal applies migrations/001_notes.sql before serving. Grant the runtime only schema usage, SELECT and INSERT on notes, and usage on its identity sequence if needed.
 
 GET /ready probes database access. GET /api/notes establishes a host-only browser cookie and returns the latest 20 notes. POST /api/notes accepts a JSON text field of up to 500 characters. Browser separation is a demo convenience, not tenant authentication. Clearing the cookie loses access without deleting the rows. Keep this demo private until retention, quotas, edge throttling and access control are configured.
 

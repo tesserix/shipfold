@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Shipfold</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><div><strong><span aria-hidden="true">◩</span> Shipfold</strong> <small>Private preview</small></div></header>
+<main>
+  <h1>New project</h1>
+  <p>Start with a working notes app. Give it a name and save your plan.</p>
+  <div class="layout">
+    <form>
+      <label for="name">Project name</label>
+      <input id="name" maxlength="48" required value="My notes" autocomplete="off">
+      <h2>Notes starter</h2>
+      <dl>
+        <dt>Website</dt><dd>Notes editor</dd>
+        <dt>Backend</dt><dd>Go API</dd>
+        <dt>Database</dt><dd>Private PostgreSQL database on a shared server</dd>
+        <dt>Hosting</dt><dd>1–7 Fargate tasks</dd>
+      </dl>
+      <div class="total"><strong>Free</strong><button disabled>Save project</button></div>
+      <p role="status">Loading projects…</p>
+      <button id="retry" type="button" hidden>Reload projects</button>
+    </form>
+    <section>
+      <h2>Recent projects</h2>
+      <ul></ul>
+      <small>Drafts are linked to this browser for 30 days. Saving a draft creates no AWS resources.</small>
+    </section>
+  </div>
+</main>
+</body>
+</html>

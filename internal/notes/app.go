@@ -1,19 +1,15 @@
 package notes
 
 import (
-	"context"
-	"crypto/rand"
-	"crypto/sha256"
 	"embed"
-	"encoding/base64"
 	"net/http"
 	"strings"
-	"time"
 	"unicode/utf8"
 
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/tesserix/shipfold/internal/server"
 )
 
 //go:embed web
@@ -22,28 +18,7 @@ var assets embed.FS
 const cookieName = "__Host-shipfold-notes"
 
 func Handler(db *pgxpool.Pool) http.Handler {
-	r := gin.New()
-	r.Use(func(c *gin.Context) {
-		c.Header("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
-		c.Header("X-Content-Type-Options", "nosniff")
-		c.Header("Cache-Control", "no-store")
-		ctx, cancel := context.WithTimeout(c.Request.Context(), 4*time.Second)
-		defer cancel()
-		c.Request = c.Request.WithContext(ctx)
-		c.Next()
-	})
-	web := http.FS(assets)
-	r.GET("/", func(c *gin.Context) { c.FileFromFS("/web/", web) })
-	r.StaticFileFS("/app.js", "web/app.js", web)
-	r.StaticFileFS("/style.css", "web/style.css", web)
-	r.GET("/ready", func(c *gin.Context) {
-		if _, err := db.Exec(c.Request.Context(), "SELECT body FROM notes LIMIT 0"); err != nil {
-			c.Status(http.StatusServiceUnavailable)
-			return
-		}
-		c.Status(http.StatusOK)
-	})
-	api := r.Group("/api", session)
+	r, api := server.Router(db, assets, cookieName, "SELECT body FROM notes LIMIT 0")
 	api.GET("/notes", func(c *gin.Context) {
 		rows, err := db.Query(c.Request.Context(),
 			"SELECT body FROM notes WHERE owner_hash=$1 ORDER BY id DESC LIMIT 20", c.MustGet("owner"))
@@ -82,24 +57,6 @@ func Handler(db *pgxpool.Pool) http.Handler {
 	return r
 }
 
-func session(c *gin.Context) {
-	value, err := c.Cookie(cookieName)
-	key, decodeErr := base64.RawURLEncoding.DecodeString(value)
-	if err != nil || decodeErr != nil || len(key) != 32 {
-		if c.Request.Method != http.MethodGet {
-			c.AbortWithStatus(http.StatusUnauthorized)
-			return
-		}
-		key = make([]byte, 32)
-		rand.Read(key)
-		http.SetCookie(c.Writer, &http.Cookie{
-			Name: cookieName, Value: base64.RawURLEncoding.EncodeToString(key),
-			Path: "/", Secure: true, HttpOnly: true, SameSite: http.SameSiteStrictMode, MaxAge: 30 * 86400,
-		})
-	}
-	hash := sha256.Sum256(key)
-	c.Set("owner", hash[:])
-}
 
 func unavailable(c *gin.Context) {
 	c.JSON(http.StatusServiceUnavailable, gin.H{"error": "Notes are temporarily unavailable."})

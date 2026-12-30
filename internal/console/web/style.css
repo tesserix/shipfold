@@ -1,0 +1,27 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #172738; background: #f6f7fb; font: 16px/1.55 system-ui,sans-serif }
+header { background: white; border-bottom: 1px solid #dde2ee }
+header div, main { width: min(950px,92%); margin: auto }
+header div, .total { display: flex; justify-content: space-between; align-items: center; gap: 10px }
+header div { padding: 18px 0; font-size: 22px; letter-spacing: -.7px }
+span { color: #5542d8 }
+small, p, dt, code { color: #546278 }
+small, code { font-size: 14px; letter-spacing: normal }
+main { padding: 6vh 0 }
+h1 { font-size: 36px; letter-spacing: -1.5px; margin: 0 }
+p { margin: 6px 0 24px }
+.layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: start }
+form, section { background: white; border: 1px solid #dde2ee; padding: clamp(16px,3vw,32px); border-radius: 16px; min-width: 0 }
+label, h2 { font-size: 17px; font-weight: 650; margin: 0 }
+input { width: 100%; font: inherit; padding: 10px; border-radius: 8px; border: 1px solid #a2aec1; margin: 8px 0 24px }
+dl { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; font-size: 15px }
+dd { margin: 0 }
+.total, li { border-top: 1px solid #dde2ee; padding-top: 18px }
+button { background: #4b3bc3; border: none; border-radius: 8px; font: 600 15px system-ui; color: white; padding: 11px 18px; cursor: pointer }
+button:disabled { background: #657287; cursor: default }
+:focus-visible { outline: 3px solid #2163bd; outline-offset: 3px }
+form p { margin: 8px 0 0; font-size: 14px }
+ul { padding: 0; list-style: none; overflow-wrap: anywhere }
+li { margin-bottom: 18px }
+code { display: block; margin-top: 4px }
+@media(max-width: 760px) { .layout { grid-template-columns: 1fr } }
