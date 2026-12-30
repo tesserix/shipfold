@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes · Shipfold</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><strong><span aria-hidden="true">◩</span> Shipfold</strong> Notes starter</header>
+  <main>
+    <h1>My notes</h1>
+    <p>Save a note, then refresh to check that your database is working.</p>
+    <form>
+      <label for="note">New note</label>
+      <textarea id="note" maxlength="500" rows="4" required placeholder="What did you ship today?"></textarea>
+      <div><small>Up to 500 characters</small><button disabled>Save note</button></div>
+    </form>
+    <p role="status" id="status">Loading notes…</p>
+    <button type="button" hidden id="retry">Reload notes</button>
+    <h2>Latest notes</h2>
+    <ul></ul>
+    <footer>Only the latest 20 notes appear. Access depends on this browser’s 30-day cookie. Clearing it loses access. Avoid sensitive data.</footer>
+  </main>
+</body>
+</html>

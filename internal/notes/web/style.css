@@ -1,0 +1,20 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #172738; background: #f5f7fa; font: 16px/1.55 system-ui, sans-serif }
+header, form div { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+header { padding: 18px 6%; background: white; border-bottom: 1px solid #dce2ea; font-size: 14px }
+strong { font-size: 21px; letter-spacing: -.8px }
+span { color: #5143ce }
+main { width: min(640px, 92%); margin: 6vh auto }
+h1 { font-size: 38px; letter-spacing: -1.5px; margin: 0 }
+p, small, footer { color: #506074 }
+p { margin: 4px 0 24px }
+form, li { background: white; border: 1px solid #dce2ea; padding: 20px; border-radius: 14px }
+label, h2 { font-size: 17px; font-weight: 650 }
+textarea { display: block; width: 100%; resize: vertical; font: inherit; border: 1px solid #aebaca; border-radius: 8px; padding: 12px; margin: 10px 0 16px }
+button { padding: 10px 17px; color: white; background: #4b3bc3; border-radius: 8px; border: none; font: 600 15px system-ui; cursor: pointer }
+button:disabled { background: #657287; cursor: default }
+:focus-visible { outline: 3px solid #2163bd; outline-offset: 3px }
+#status { margin: 12px 0; font-size: 14px }
+ul { padding: 0; list-style: none }
+li { margin: 10px 0; white-space: pre-wrap; overflow-wrap: anywhere }
+footer { font-size: 13px; padding-top: 14px }
